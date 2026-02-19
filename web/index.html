@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Widex - Motor de búsqueda web experimental">
+    <title>Widex</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="icon" href="static/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <a href="/" class="logo">
+                    <span class="logo-text">Widex</span>
+                </a>
+                <nav class="nav">
+                    <a href="#" class="nav-link" id="stats-link">Estadísticas</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Search Area -->
+        <main class="main-content">
+            <div class="search-container">
+                <div class="logo-large">
+                    <h1 class="logo-title">Widex</h1>
+                    <p class="logo-subtitle">Motor de búsqueda experimental</p>
+                </div>
+                
+                <form class="search-form" id="search-form">
+                    <div class="search-box-container">
+                        <div class="search-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            class="search-input" 
+                            placeholder="Buscar en la web..."
+                            autocomplete="off"
+                            autofocus
+                        >
+                        <button type="button" class="clear-btn" id="clear-btn" style="display: none;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="search-buttons">
+                        <button type="submit" class="search-btn">Buscar con Widex</button>
+                        <button type="button" class="lucky-btn" id="lucky-btn">Me siento con suerte</button>
+                    </div>
+                </form>
+
+                <!-- Autocomplete Suggestions -->
+                <div class="suggestions-container" id="suggestions-container" style="display: none;"></div>
+            </div>
+
+            <!-- Results Container -->
+            <div class="results-container" id="results-container" style="display: none;">
+                <div class="results-header">
+                    <div class="results-info" id="results-info"></div>
+                </div>
+                <div class="results-list" id="results-list"></div>
+                <div class="no-results" id="no-results" style="display: none;">
+                    <p>No se encontraron resultados para tu búsqueda.</p>
+                    <p class="suggestions-text">Intenta con términos diferentes o verifica la ortografía.</p>
+                </div>
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Buscando...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 Widex - Motor de búsqueda experimental</p>
+                <div class="footer-links">
+                    <a href="#" id="about-link">Acerca de</a>
+                    <a href="/docs" target="_blank">API Docs</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Stats Modal -->
+    <div class="modal" id="stats-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Estadísticas del Motor de Búsqueda</h2>
+                <button class="modal-close" id="close-stats">&times;</button>
+            </div>
+            <div class="modal-body" id="stats-content">
+                <div class="stats-loading">Cargando estadísticas...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="about-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Acerca de Widex</h2>
+                <button class="modal-close" id="close-about">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Widex</strong> es un motor de búsqueda web experimental desarrollado en Python.</p>
+                <h3>Características:</h3>
+                <ul>
+                    <li>Crawling web respetando robots.txt</li>
+                    <li>Indexación con TF-IDF</li>
+                    <li>Ranking multi-factor</li>
+                    <li>API REST con FastAPI</li>
+                </ul>
+                <p>Este es un proyecto educativo que implementa los conceptos fundamentales de los motores de búsqueda modernos.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/app.js"></script>
+</body>
+</html>

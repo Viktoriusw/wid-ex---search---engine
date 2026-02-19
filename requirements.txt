@@ -1,0 +1,29 @@
+# Core web scraping
+requests==2.31.0
+beautifulsoup4==4.12.2
+lxml==4.9.3
+
+# URL parsing and robots.txt
+urllib3==2.1.0
+robotexclusionrulesparser==1.7.1
+
+# NLP processing
+nltk==3.8.1
+
+# Database
+# sqlite3 es parte de la biblioteca estándar de Python, no necesita instalarse
+
+# API Framework
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.0
+
+# Configuration
+pyyaml==6.0.1
+
+# Utilities
+python-dotenv==1.0.0
+
+# Flask (para servidor web alternativo)
+flask==3.0.0
+flask-cors==4.0.0

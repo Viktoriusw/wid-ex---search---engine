@@ -1,0 +1,52 @@
+# Search Engine Configuration
+
+crawler:
+  # User agent para identificar el crawler
+  user_agent: "PythonSearchBot/1.0 (+http://localhost:8000/about)"
+  
+  # Rate limiting: segundos entre peticiones al mismo dominio
+  delay_seconds: 1.0
+  
+  # Profundidad máxima de crawling
+  max_depth: 3
+  
+  # Timeout para peticiones HTTP (segundos)
+  timeout: 10
+  
+  # Número máximo de páginas por dominio
+  max_pages_per_domain: 100
+  
+  # Respetar robots.txt
+  respect_robots_txt: true
+
+indexer:
+  # Idioma para stopwords y stemming
+  language: "spanish"
+  
+  # Longitud mínima de tokens
+  min_token_length: 3
+  
+  # Longitud máxima de snippet en resultados
+  snippet_length: 200
+
+search:
+  # Número máximo de resultados a retornar
+  max_results: 10
+  
+  # Pesos para el ranking
+  weights:
+    tfidf: 0.5
+    title_match: 0.3
+    inbound_links: 0.2
+
+database:
+  # Ruta a la base de datos SQLite
+  path: "database/search_engine.db"
+
+api:
+  # Host y puerto para la API
+  host: "0.0.0.0"
+  port: 8000
+  
+  # Habilitar documentación automática
+  docs_enabled: true
